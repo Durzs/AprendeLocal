@@ -32,7 +32,7 @@ import LanguageSwitcher from "../ui/LanguageSwitcher";
 export default function Header() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { signOut, user, loading } = useAuth();
+  const { signOut, user, loading, sede } = useAuth();
   const { t } = useTranslation();
 
   /*
@@ -79,7 +79,12 @@ export default function Header() {
     { a: "/crear", texto: t("header.nav.notebook", "Cuaderno") },
     { a: "/proyecto", texto: t("header.nav.tracking", "Seguimiento") },
   ];
-  const sinSesion = [
+  const chile = sede === "cl";
+  const sinSesion = chile ? [
+    { id: "proyectos", texto: t("portadaDocente.navSample") },
+    { id: "como-funciona", texto: t("portadaDocente.navAdapt") },
+    { id: "contacto", texto: t("portadaDocente.navContact") },
+  ] : [
     { id: "metodologia", texto: t("header.nav.about", "¿Qué es?") },
     { id: "como-funciona", texto: t("header.nav.howItWorks", "Cómo funciona") },
     { id: "contacto", texto: t("header.nav.contact", "Contacto") },
@@ -119,7 +124,7 @@ export default function Header() {
           <div className="flex items-center gap-2 sm:gap-3">
             {/* La puerta de quien no entró. Con sesión, el cuaderno ya está en
                 el menú y repetirlo en un botón al lado era decirlo dos veces. */}
-            {!user && (
+            {!user && !chile && (
               <Link
                 to="/crear"
                 className="hidden rounded-full border border-tierra-300/40 bg-tierra-300/10 px-3.5 py-2 text-xs font-semibold text-tierra-300 transition hover:bg-tierra-300/20 sm:inline-block"
@@ -231,12 +236,12 @@ export default function Header() {
                 ))
               : (
                 <>
-                  <Link
+                  {!chile && <Link
                     to="/crear"
                     className="flex min-h-11 items-center rounded-xl border border-tierra-300/40 bg-tierra-300/10 px-4 text-sm font-semibold text-tierra-300"
                   >
                     {t("header.nav.create", "Crear ruta")}
-                  </Link>
+                  </Link>}
                   {sinSesion.map((e) => (
                     <button
                       key={e.id}
