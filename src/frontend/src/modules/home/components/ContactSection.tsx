@@ -80,7 +80,7 @@ export default function ContactSection() {
   const enviado = estado === "guardado" || estado === "por_correo";
 
   return (
-    <section id="contacto" className="relative overflow-hidden bg-white py-20 text-texto md:py-28">
+    <section id="contacto" className="scroll-mt-16 relative overflow-hidden bg-white py-20 text-texto md:py-28">
       {/* Background glow accents */}
       <div className="pointer-events-none absolute right-0 top-0 h-96 w-96 rounded-full bg-[var(--tinta-100)] blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 left-0 h-96 w-96 rounded-full bg-tierra-50 blur-3xl" />
@@ -97,14 +97,14 @@ export default function ContactSection() {
           <div className="space-y-6 lg:col-span-6">
             <h2 className="display text-3xl text-texto sm:text-4xl md:text-5xl [text-wrap:balance]">
               {t(
-                "home.contact.title",
+                sede === "cl" ? "portadaDocente.contactTitle" : "home.contact.title",
                 "¿Quieres llevar AprendeLocal a tu escuela o comunidad?"
               )}
             </h2>
 
             <p className="text-base leading-relaxed text-slate-600">
               {t(
-                "home.contact.subtitle",
+                sede === "cl" ? "portadaDocente.contactIntro" : "home.contact.subtitle",
                 "Acompañamos a docentes, directivos y comunidades con clases ya escritas, documentos para imprimir y salidas a terreno alrededor de la escuela."
               )}
             </p>

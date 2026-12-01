@@ -58,12 +58,12 @@ export default defineConfig({
         // El logo y el fondo pesan más de 2 MB juntos; sin subir el tope
         // quedarían fuera del precacheo y la portada se vería rota sin señal.
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff,woff2}', 'clases/*.pdf'],
         // Con rutas de SPA, cualquier URL desconocida debe resolver al índice.
         navigateFallback: '/index.html',
         // El retorno de los correos de Supabase trae credenciales en la URL y
         // tiene que llegar a la red, no a una copia guardada.
-        navigateFallbackDenylist: [/^\/auth\//],
+        navigateFallbackDenylist: [/^\/auth\//, /^\/clases\//],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {

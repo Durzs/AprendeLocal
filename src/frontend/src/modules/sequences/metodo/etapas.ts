@@ -314,7 +314,7 @@ export const ETAPAS: Etapa[] = [
       {
         proyecto: "Un río que se ve sucio",
         asiSeVe:
-          "Tres puntos elegidos por ellos: antes del pueblo, en el pueblo y después. Miden, huelen, fotografían, siguen un desagüe hasta donde nace y le preguntan a quien pesca. El punto más turbio dio buen pH: media sala tenía razón por el motivo equivocado.",
+          "Desde la orilla comparan tres puntos acordados con el docente: anotan el aspecto del agua, la lluvia reciente y la hora. Preguntan a alguien del sector qué cambios ha observado.",
       },
       {
         proyecto: "El desierto que florece",
@@ -390,7 +390,7 @@ export const ETAPAS: Etapa[] = [
       {
         proyecto: "Un río que se ve sucio",
         asiSeVe:
-          "Ponen los tres puntos en una tabla y descubren que el más turbio no es el más contaminado. La frase que queda escrita es que el problema entra después del pueblo y no antes, que es lo contrario de lo que creía media sala.",
+          "Al ordenar los registros ven que la claridad cambia entre los tres puntos. Proponen explicaciones y anotan qué otras mediciones necesitarían para investigar una posible contaminación.",
       },
       {
         proyecto: "El desierto que florece",
@@ -459,7 +459,7 @@ export const ETAPAS: Etapa[] = [
       {
         proyecto: "Un río que se ve sucio",
         asiSeVe:
-          "Descartan el informe porque en su pueblo nadie lee informes. Campaña en redes: video en la orilla con los dos frascos y una pregunta al municipio. El otro curso les pregunta cómo saben que es el desagüe y no la lluvia, y la segunda versión lo contesta.",
+          "Preguntan al comité de agua en qué formato le servirían los resultados. Preparan una tabla comentada y otro curso revisa si se distinguen las observaciones de las posibles explicaciones.",
       },
       {
         proyecto: "El desierto que florece",

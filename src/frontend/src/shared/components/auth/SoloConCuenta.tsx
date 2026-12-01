@@ -3,6 +3,8 @@ import { LogIn, Mail, NotebookPen, Sparkles } from "lucide-react";
 
 import { useAuth } from "../../contexts/AuthContext";
 import { useTx } from "../../tx";
+import { GUIA_ESTERO } from "../../../modules/home/guiaEstero";
+import { useTranslation } from "react-i18next";
 import Cargando from "../ui/Cargando";
 
 const CORREO = "aprendelocal@gmail.com";
@@ -21,10 +23,11 @@ const CORREO = "aprendelocal@gmail.com";
  * el demo del stand deja su ruta guardada en el navegador antes de venir, y
  * aparece en el cuaderno apenas la persona entra.
  *
- * El demo (/congreso) sigue libre. Es la muestra, y desde aquí se ofrece.
+ * La entrada pública ofrece una clase en Chile; el stand conserva su demo.
  */
 export default function SoloConCuenta({ children }: { children: React.ReactNode }) {
-  const { user, loading } = useAuth();
+  const { user, loading, sede } = useAuth();
+  const { t } = useTranslation();
   const location = useLocation();
   const tx = useTx();
 
@@ -120,11 +123,18 @@ export default function SoloConCuenta({ children }: { children: React.ReactNode 
 
         <p className="mt-10 text-[15px] leading-relaxed text-slate-600">
           <Sparkles className="mr-1.5 inline h-4 w-4 align-[-2px] text-tierra-700" aria-hidden />
-          {tx("Mientras, puedes probar cómo se arma una ruta en el", "Enquanto isso, você pode testar como se monta uma rota na")}{" "}
-          <Link to="/congreso" className="font-semibold text-tinta-800 underline underline-offset-4 hover:text-tierra-700">
-            {tx("demo de cuatro pasos", "demonstração de quatro passos")}
-          </Link>
-          .
+          {sede === "cl" && !desdeDemo ? (
+            <a href={GUIA_ESTERO} className="font-semibold text-tinta-800 underline underline-offset-4">
+              {t("portadaDocente.open")}
+            </a>
+          ) : (
+            <>
+              {tx("Mientras, puedes probar cómo se arma una ruta en el", "Enquanto isso, você pode testar como se monta uma rota na")}{" "}
+              <Link to="/congreso" className="font-semibold text-tinta-800 underline underline-offset-4 hover:text-tierra-700">
+                {tx("demo de cuatro pasos", "demonstração de quatro passos")}
+              </Link>.
+            </>
+          )}
         </p>
       </div>
     </main>

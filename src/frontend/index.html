@@ -106,7 +106,7 @@
             document.createElement("p"),
             "margin:0 0 20px;color:#94a3b8"
           );
-          intro.textContent = "Este es el fallo registrado:";
+          intro.textContent = "Puedes abrir la guía liviana o volver a cargar la página cuando tengas conexión.";
 
           var pre = estilo(
             document.createElement("pre"),
@@ -120,12 +120,19 @@
             document.createElement("p"),
             "margin:0;font-size:.9rem;color:#94a3b8"
           );
-          ayuda.textContent =
-            "Si acabas de redesplegar, recarga vaciando la caché (Ctrl+Shift+R).";
+          var guia = estilo(document.createElement("a"), "color:#fff;text-decoration:underline");
+          guia.href = "/clases/agua-del-estero.html";
+          guia.textContent = "Abrir la clase de ejemplo y su hoja imprimible (español)";
+          ayuda.appendChild(guia);
 
           caja.appendChild(h1);
           caja.appendChild(intro);
-          caja.appendChild(pre);
+          var diagnostico = document.createElement("details");
+          var resumen = document.createElement("summary");
+          resumen.textContent = "Ver detalle técnico";
+          diagnostico.appendChild(resumen);
+          diagnostico.appendChild(pre);
+          caja.appendChild(diagnostico);
           caja.appendChild(ayuda);
           raiz.appendChild(caja);
         }
@@ -186,6 +193,7 @@
     </script>
   </head>
   <body>
+    <noscript><main><h1>AprendeLocal</h1><p><a href="/clases/agua-del-estero.html">Abrir la clase de ciencias para 5.º y 6.º básico y su hoja imprimible (español)</a></p></main></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

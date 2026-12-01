@@ -117,7 +117,7 @@ export default function TerritorioSection() {
 
   return (
     <section
-      id="territorio"
+      id={sede === "br" ? "territorio" : undefined}
       className="relative overflow-hidden border-y border-slate-200/70 px-4 py-20 sm:px-6 sm:py-28 lg:px-8"
       style={{ backgroundColor: VERDE_PAPEL }}
     >
@@ -157,7 +157,7 @@ export default function TerritorioSection() {
 
           <p className="mt-6 max-w-2xl text-sm leading-relaxed text-slate-600">
             {tx(
-              "Los menores conocen el lugar y los mayores hacen algo por él: en una sala con varios cursos a la vez, eso deja de ser un estorbo y pasa a ser el reparto del trabajo.",
+              "El curso comparte una pregunta. Cada nivel aporta observaciones distintas y los grupos reúnen sus registros al volver a la sala.",
               "Os mais novos conhecem o lugar e os mais velhos fazem algo por ele: quando várias turmas trabalham no mesmo projeto, isso vira a divisão do trabalho."
             )}{" "}
             {/* Llevaba a /metodologia, que ya no existe: sus pilares volvieron
@@ -166,7 +166,7 @@ export default function TerritorioSection() {
               href="#habilidades"
               className="text-tierra-700 underline underline-offset-4 transition hover:text-tierra-800"
             >
-              {tx("En qué se apoya", "Em que se apoia")}
+              {tx("Ver el trabajo de cada curso", "Em que se apoia")}
             </a>
           </p>
         </div>
@@ -184,10 +184,10 @@ export default function TerritorioSection() {
               </h3>
             </div>
             <Link
-              to="/crear"
+              to={sede === "cl" ? "/#contacto" : "/crear"}
               className="group inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:border-slate-400 hover:text-texto"
             >
-              {tx("Ver lo de tu escuela", "Ver o da sua escola")}
+              {tx("Consultar por mi escuela", "Ver o da sua escola")}
               <span aria-hidden className="transition-transform group-hover:translate-x-1">
                 →
               </span>
@@ -205,7 +205,7 @@ export default function TerritorioSection() {
           <p className="mt-3 text-xs leading-relaxed text-slate-500">
             {sede === "br"
               ? "As fotografias vêm do iNaturalist. O estado de conservação traz a fonte (UICN ou CNCFlora): antes de imprimir, confira na lista nacional de espécies ameaçadas do Ministério do Meio Ambiente."
-              : "Las fotografías vienen de iNaturalist. Los nombres en mapuzugun no los ha revisado un hablante todavía: antes de imprimirlos, pregúntale al educador tradicional de tu escuela."}
+              : "Las fotografías vienen de iNaturalist. Los nombres en mapuzugun se presentan como referencias provisionales. La revisión con hablantes locales sigue pendiente."}
           </p>
         </div>
       </div>
@@ -277,9 +277,12 @@ function Ficha({ n, i }: { n: Nativa; i: number }) {
             {n.mapuzugun || n.comun}
           </p>
           {n.mapuzugun && (
-            <p className="glosa mt-1 text-slate-600">{n.comun}</p>
+            <>
+              <p className="glosa mt-1 text-slate-600">{n.comun}</p>
+              {tx.idioma === "es" && <p className="mt-1 text-sm text-tierra-800">Nombre en mapuzugun pendiente de revisión local.</p>}
+            </>
           )}
-          <p className="mt-1.5 text-[11px] italic text-slate-400">{n.cientifico}</p>
+          <p className="mt-1.5 text-sm italic text-slate-600">{n.cientifico}</p>
           <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{n.porQue}</p>
         </div>
       </article>
