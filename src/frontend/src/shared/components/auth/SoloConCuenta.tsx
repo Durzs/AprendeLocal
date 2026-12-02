@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { LogIn, Mail, NotebookPen, Sparkles } from "lucide-react";
 
@@ -22,14 +23,44 @@ const CORREO = "aprendelocal@gmail.com";
  * aparece en el cuaderno apenas la persona entra.
  *
  * El demo (/congreso) sigue libre. Es la muestra, y desde aquí se ofrece.
+ *
+ * LA ENTRADA DE INVITADO
+ *
+ * `/crear?invitado=aprendelocal` abre el cuaderno sin cuenta, y el navegador lo
+ * recuerda para las visitas siguientes. Sirve para mostrarlo en una reunión, o
+ * para que el equipo trabaje si la autenticación no responde (en diciembre de
+ * 2026 Supabase pausó el proyecto y nadie podía entrar). Lo escrito se guarda
+ * solo en ese computador, como antes de la puerta.
+ *
+ * No es una medida de seguridad: el repositorio es público y la clave se lee
+ * aquí. La puerta ordena quién usa el cuaderno; no protege datos de nadie.
  */
+const LLAVE_INVITADO = "aprendelocal:invitado";
+const CLAVE_INVITADO = "aprendelocal";
+
+function entraComoInvitado(busqueda: string): boolean {
+  try {
+    if (new URLSearchParams(busqueda).get("invitado") === CLAVE_INVITADO) {
+      localStorage.setItem(LLAVE_INVITADO, "1");
+      return true;
+    }
+    return localStorage.getItem(LLAVE_INVITADO) === "1";
+  } catch {
+    // Sin acceso al almacenamiento (ventana privada estricta): vale el enlace.
+    return new URLSearchParams(busqueda).get("invitado") === CLAVE_INVITADO;
+  }
+}
+
 export default function SoloConCuenta({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
   const location = useLocation();
   const tx = useTx();
+  // Se decide una vez al abrir: si la sesión tarda o no responde, el invitado
+  // no se queda esperándola.
+  const [invitado] = useState(() => entraComoInvitado(location.search));
 
+  if (invitado || user) return <>{children}</>;
   if (loading) return <Cargando />;
-  if (user) return <>{children}</>;
 
   const desdeDemo = Boolean((location.state as { desdeDemo?: boolean } | null)?.desdeDemo);
   const asunto = tx("Quiero usar el cuaderno de AprendeLocal", "Quero usar o caderno da AprendeLocal");
